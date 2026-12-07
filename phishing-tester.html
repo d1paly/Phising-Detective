@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phishing Tester — Simulasi Mini PBL ROFADEVER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#16264d;--sky:#4fc8e8;--sky2:#e3f6fc;--org:#f26b21;--bg:#f2f6fb;--card:#fff;--ink:#1c2740;--mut:#5b6784;--line:#d5dfec;--ok:#1f9d63;--mid:#b9831a;--warn:#e0701f;--bad:#c9302c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 16px/1.6 Figtree,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,sans-serif;line-height:1.15;margin:0 0 .5em}
+.cover{background:var(--navy);color:#fff;padding:clamp(28px,6vw,72px) 20px 64px;position:relative;overflow:hidden}
+.cover:before{content:"";position:absolute;right:-120px;top:-140px;width:520px;height:420px;border-radius:50%;background:var(--sky);opacity:.18}
+.wrap{max-width:1040px;margin:0 auto;position:relative}
+.cover .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.inst{font-weight:700;color:var(--sky);margin-bottom:28px}
+.cover h1{font-size:clamp(2.6rem,7.5vw,5rem);font-weight:800;letter-spacing:-.02em}
+.cover h1 span{color:var(--sky)}
+.lead{font-size:1.15rem;max-width:34ch;color:#d6e2f7}
+.btn{display:inline-block;border:0;border-radius:10px;padding:11px 22px;font:700 1rem Figtree,sans-serif;cursor:pointer;background:var(--org);color:#fff;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn.alt{background:transparent;border:2px solid var(--sky);color:var(--navy)}
+.team{margin-top:32px;font-size:.88rem;color:#aebdd9}
+.phone{background:#0d1731;border-radius:34px;padding:14px;max-width:340px;margin:0 auto;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.screen{background:#e9eef6;border-radius:24px;padding:16px;color:var(--ink)}
+.from{font-size:.8rem;color:var(--mut);margin-bottom:8px}
+.bubble{background:#fff;border-radius:6px 18px 18px 18px;padding:12px 14px;font-size:.95rem;line-height:1.5}
+mark{background:none;border-bottom:3px solid;padding:0 1px;color:inherit}
+mark.u{border-color:var(--org)}mark.h{border-color:#b04de0}mark.l{border-color:var(--bad)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:.78rem}
+.legend i{display:inline-block;width:14px;height:3px;margin-right:5px;vertical-align:middle}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 12px}
+.tab{border:0;background:none;padding:15px 16px;font:700 .95rem Figtree,sans-serif;color:var(--mut);cursor:pointer;white-space:nowrap;border-bottom:4px solid transparent}
+.tab[aria-selected=true]{color:var(--navy);border-color:var(--org)}
+main{padding:36px 16px 20px}
+.intro{margin-bottom:28px}
+section.pane{display:none}section.pane.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:0 0 20px}
+.note{background:var(--sky2);border-left:5px solid var(--sky);padding:12px 16px;border-radius:8px;margin:0 0 20px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:16px}
+label{display:block;font-weight:700;font-size:.92rem;margin-bottom:4px}
+select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--bg)}
+.tbl{overflow-x:auto}
+.res{margin-top:14px;border-radius:12px;padding:16px;border:2px dashed var(--line);background:#fafcfe}
+.badge{display:inline-block;color:#fff;border-radius:8px;padding:3px 12px;font-weight:800;font-family:'Bricolage Grotesque',sans-serif}
+.meter{display:flex;gap:6px;margin:10px 0}
+.meter b{flex:1;height:12px;border-radius:6px;background:var(--line)}
+pre{background:var(--navy);color:#dff3fa;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem;margin:10px 0}
+.q{margin-bottom:18px}.q p{font-weight:700;margin:0 0 6px}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--bad);font-weight:700}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:10px 16px 40px}
+@media(max-width:760px){.cover .grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* desain tambahan */
+body{background-image:radial-gradient(rgba(22,38,77,.07) 1px,transparent 1px);background-size:22px 22px}
+.cover{background:radial-gradient(900px 520px at 85% 8%,rgba(79,200,232,.30),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(242,107,33,.20),transparent 60%),linear-gradient(160deg,#0f1c3b,#16264d 55%,#1c3568);padding:clamp(32px,6vw,64px) 20px 110px}
+.cover:before{inset:0;right:auto;top:0;width:100%;height:100%;border-radius:0;opacity:1;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%)}
+.chips{margin-bottom:22px;display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid rgba(79,200,232,.55);color:var(--sky);border-radius:999px;padding:4px 14px;font-size:.82rem;font-weight:700}
+.cover h1{margin-bottom:.3em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.btn.ghost{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.35);color:#fff}
+.idcard{margin-top:30px;padding:14px 18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:14px;display:grid;gap:3px;font-size:.85rem;color:#c4d2ec}
+.idcard b{color:#fff;font-size:.95rem}
+.stage{position:relative;padding:58px 0 44px}
+.hook{position:absolute;top:0;left:50%;margin-left:-30px;width:60px;height:70px;z-index:1}
+.phone{transform:rotate(3deg)}
+.sc{margin-top:12px;background:#fff;border-radius:12px;padding:10px 12px;font-size:.85rem}
+.sc>div:first-child{display:flex;justify-content:space-between;align-items:center}
+.pill{background:var(--warn);color:#fff;border-radius:6px;padding:1px 9px;font-weight:800;font-size:.78rem}
+.mt{display:flex;gap:5px;margin-top:8px}
+.mt i{flex:1;height:8px;border-radius:4px;background:var(--line);animation:fill .1s forwards}
+.mt i:nth-child(1){animation-delay:.7s}.mt i:nth-child(2){animation-delay:1.2s}.mt i:nth-child(3){animation-delay:1.7s}
+.fc{position:absolute;background:#fff;color:var(--ink);font-weight:700;font-size:.8rem;padding:6px 14px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.28);opacity:0;animation:pop .5s forwards}
+.f1{left:0;top:34px;border-left:6px solid #b04de0;animation-delay:.6s}
+.f2{right:0;bottom:6px;border-left:6px solid var(--org);animation-delay:1.1s}
+.f3{left:14px;bottom:6px;border-left:6px solid var(--bad);animation-delay:1.6s}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes fill{to{background:var(--warn)}}
+.wave{position:absolute;left:0;bottom:-1px;width:100%;height:60px;display:block}
+.steps{padding:6px 16px 28px}
+.steps h2{text-align:center;margin-bottom:26px}
+.st{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:s}
+.st li{counter-increment:s;position:relative;background:#fff;border:1px solid var(--line);border-top:4px solid var(--sky);border-radius:14px;padding:20px 14px 14px;display:flex;flex-direction:column;gap:2px}
+.st li:last-child{border-top-color:var(--org)}
+.st li:before{content:counter(s);position:absolute;top:-17px;left:14px;width:28px;height:28px;border-radius:50%;background:var(--org);color:#fff;font-weight:800;text-align:center;line-height:28px;font-size:.85rem}
+.st span{color:var(--mut);font-size:.9rem}
+.card{border-top:4px solid var(--sky)}
+.pane>h2:after{content:"";display:block;width:56px;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--org),var(--sky));margin-top:8px}
+.res .badge{animation:pop .35s}
+footer{background:var(--navy);color:#9fb0d0;padding:26px 16px;margin-top:24px}
+@media(max-width:900px){.st{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.phone{transform:none}.stage{padding-top:50px;text-align:center}.fc{position:static;display:inline-block;margin:8px 4px 0;opacity:1;animation:none}}
+@media(max-width:480px){.st{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.fc{opacity:1;animation:none}.mt i{background:var(--warn);animation:none}.res .badge{animation:none}}
+
+.cover:before{background-color:transparent}
+.cover h1 span{color:var(--sky)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+textarea{width:100%;min-height:150px;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;resize:vertical;color:var(--ink);background:#fff}
+.smp{margin:10px 0 14px}
+.cb{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;margin:0 6px 6px 0;font:600 .85rem Figtree,sans-serif;cursor:pointer;color:var(--ink)}
+.cb:hover{border-color:var(--sky);background:var(--sky2)}
+.hl{background:var(--bg);border-radius:10px;padding:12px;white-space:pre-wrap;word-break:break-word}
+mark.m{border:0;border-radius:4px;padding:1px 3px}
+.m-mendesak{background:#ffe0cc}.m-hadiah{background:#efd9fa}.m-tautan{background:#ffd5d3}.m-file{background:#d8e8ff}.m-sensitif{background:#fff0b8}.m-instansi{background:#d5f3e4}
+#r-pesan .res{margin-top:0}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="cover">
+ <div class="wrap grid">
+  <div class="hero">
+   <div class="chips"><span>Dasar Keamanan Siber</span><span>Algoritma &amp; Pemrograman</span><span>Linux Fundamental</span></div>
+   <h1>Phishing <span>Tester</span></h1>
+   <p class="lead">Tempel pesan simulasi, dan penguji otomatis langsung menandai tanda bahaya serta menilai risikonya.</p>
+   <div class="cta"><a class="btn" href="#menu" onclick="go('pesan')">Mulai menguji</a><a class="btn ghost" href="#menu" onclick="go('ring')">Lihat ringkasan</a></div>
+   <div class="idcard"><b>Mini PBL · Build Cybersecurity for Humans</b><span>Kelompok ROFADEVER · Kelas 1-A Malam · Politeknik Negeri Batam</span><span>Dosen: Ahmad Hamim Thohari, S.S.T., M.T.</span><span>Tegar Muhammad Rover, Muhammad Fadhil Hawwas, Ahmad Fakhur Risyad, Romulus Girelli, Desi Novianti</span></div>
+  </div>
+  <div class="stage" aria-label="Contoh pesan phishing simulasi yang dianalisis">
+   <svg class="hook" viewBox="0 0 60 70" fill="none" stroke="#4fc8e8" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M30 0V38C30 62 8 62 10 40M10 40l-5 7M10 40l7 5"/></svg>
+   <div class="phone">
+    <div class="screen">
+     <div class="from">Nomor baru · tidak tersimpan</div>
+     <div class="bubble"><mark class="h">Bonus pulsa!</mark> Selamat, nomor Anda terpilih. <mark class="u">Klaim sebelum hangus</mark> melalui <mark class="l">bit.ly/klaim-bonus</mark></div>
+     <div class="sc"><div><span class="pill">WASPADA</span><b>Skor 3 dari 3</b></div><div class="mt"><i></i><i></i><i></i></div></div>
+    </div>
+   </div>
+   <span class="fc f1">Hadiah gratis +1</span><span class="fc f2">Mendesak +1</span><span class="fc f3">URL pendek +1</span>
+  </div>
+ </div>
+ <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C240 70 480 0 720 30S1200 60 1440 20V60H0Z" fill="#f2f6fb"/></svg>
+</header>
+
+<section class="steps"><div class="wrap"><h2>Lima langkah aman sebelum bertindak</h2>
+<ol class="st"><li><b>Tahan dulu</b><span>Jangan langsung mengeklik tautan.</span></li><li><b>Masukkan ke tool</b><span>Periksa pesan atau URL simulasi.</span></li><li><b>Lihat indikator</b><span>Baca skor dan alasannya.</span></li><li><b>Verifikasi</b><span>Konfirmasi lewat kanal resmi.</span></li><li><b>Abaikan atau blokir</b><span>Jika pesan tetap berisiko.</span></li></ol></div></section>
+
+<nav id="menu" aria-label="Menu simulasi"><div class="wrap" role="tablist" id="tabs"></div></nav>
+
+<main><div class="wrap">
+ <div class="intro">
+  <h2>Simulasi Phishing Tester</h2>
+  <p>Dasar Keamanan Siber · Algoritma dan Pemrograman · Linux Fundamental. Pelajari dan uji empat cara memeriksa pesan mencurigakan: penguji pesan otomatis, URL, pengirim, dan keputusan pengguna.</p>
+  <div class="note"><b>Petunjuk:</b> Pada tab 1, cukup ketik atau tempel pesan simulasi dan penilaian muncul otomatis. Pada tab lain, ubah parameter simulasi lalu tekan tombol uji. Perhatikan alasan sistem memberi skor. Setiap indikator berisiko bernilai 1 poin dan skor dibatasi maksimum 3. Semua data adalah simulasi dummy. Hasil hanya indikator edukasi, bukan kepastian bahwa pesan pasti phishing, dan bukan sistem keamanan produksi. Jangan memasukkan password, OTP, atau data pribadi asli.</div>
+ </div>
+ <div id="panes"></div>
+
+ <div class="card">
+  <h3>Log simulasi (hasil.csv)</h3>
+  <p>Setiap pengujian dicatat seperti file log di Linux: hanya kode pseudonim, simulasi, skor, dan kategori. Pilihan dan identitas tidak disimpan.</p>
+  <pre id="log">kode,simulasi,skor,kategori</pre>
+  <button class="btn alt" id="dl">Unduh hasil.csv</button>
+  <pre>$ chmod 600 hasil.csv && ls -l hasil.csv
+$ grep WASPADA hasil.csv | wc -l
+$ sha256sum phishing_detective.py</pre>
+ </div>
+</div></main>
+<footer>Media pembelajaran Mini PBL · Phishing Tester · Kelompok ROFADEVER · Politeknik Negeri Batam 2026</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const KAT=s=>s>=2?['WASPADA','var(--warn)','Jangan langsung mengeklik tautan atau membalas. Lakukan verifikasi melalui kanal resmi.']:s===1?['PERLU DIPERIKSA','var(--mid)','Ada satu indikator yang perlu diperiksa lebih lanjut sebelum bertindak.']:['TIDAK TERDETEKSI','var(--ok)','Tidak ada indikator yang dipilih. Tetap periksa pengirim dan konteks pesan.'];
+const NOTE='<p style="color:var(--mut);font-size:.88rem;margin-bottom:0">Skor rendah bukan bukti pesan aman, dan skor tinggi bukan bukti pasti phishing.</p>';
+
+
+const PESANPANE=`<section class="pane on" id="pesan"><h2>1. Penguji Pesan Otomatis</h2><p>Ketik atau tempel pesan simulasi. Sistem langsung mendeteksi indikator, menandai teksnya, dan menghitung skor tanpa perlu menekan tombol.</p>
+<div class="note"><b>Penting:</b> Pakai pesan dummy. Jangan menempel pesan asli yang berisi OTP, kata sandi, atau data pribadi. Teks hanya diproses di browser kamu dan tidak dikirim ke mana pun.</div>
+<div class="two"><div class="card"><label for="msg">Pesan simulasi</label><textarea id="msg" maxlength="700" placeholder="Contoh: Selamat! Nomor Anda terpilih mendapat bonus pulsa. Klaim sebelum hangus di bit.ly/klaim-bonus"></textarea>
+<p class="smp"><b>Coba contoh:</b> <button class="cb" data-s="0">Bonus pulsa</button><button class="cb" data-s="1">Akun dibekukan</button><button class="cb" data-s="2">Beasiswa</button><button class="cb" data-s="3">Info kelas</button></p>
+<label for="asal">Asal pesan</label><select id="asal"><option value="0">Kontak tersimpan atau tidak diketahui</option><option value="1">Nomor atau akun baru tidak dikenal</option></select></div>
+<div class="card"><h3>Hasil penilaian otomatis</h3><div id="r-pesan"></div><p><button class="btn alt" id="lg">Catat hasil ke log</button></p></div></div>
+<div class="card tbl"><h3>Indikator yang dideteksi</h3><table><tr><th>Indikator</th><th>Poin</th><th>Contoh pola yang dicari</th></tr><tr><td>Bahasa mendesak</td><td>1</td><td>sebelum hangus, segera, 1x24 jam, dibekukan</td></tr><tr><td>Iming-iming hadiah</td><td>1</td><td>bonus, gratis, terpilih, pemenang, undian</td></tr><tr><td>Tautan mencurigakan</td><td>1</td><td>shortlink, http, simbol @, domain tidak resmi, “klik tautan berikut”</td></tr><tr><td>File atau aplikasi asing</td><td>1</td><td>.apk, .exe, .zip, unduh aplikasi</td></tr><tr><td>Meminta data sensitif</td><td>1</td><td>OTP, kata sandi, PIN, data lengkap</td></tr><tr><td>Menyerupai instansi</td><td>1</td><td>admin, customer service, bank, petugas</td></tr><tr><td>Pengirim tidak dikenal</td><td>1</td><td>dipilih pada kolom asal pesan</td></tr></table></div>
+<div class="note"><b>Aturan simulasi:</b> Setiap indikator yang terdeteksi bernilai 1 poin dan skor dibatasi maksimum 3. Kategori: 0 tidak terdeteksi, 1 perlu diperiksa, 2–3 waspada. Deteksi berbasis kata kunci sehingga bisa meleset: pesan penipuan dengan kata yang tidak dikenal aturan tetap lolos, dan pesan sah bisa salah ditandai.</div>
+<p><b>Diskusi:</b> Ubah satu kata pada pesan contoh sampai skornya turun. Apa artinya bagi kekuatan deteksi berbasis kata kunci?</p></section>`;
+const DET=[
+ {k:'mendesak',n:'Bahasa mendesak atau bertenggat',r:'Bahasa mendesak mendorong kamu bertindak sebelum berpikir.',re:/sebelum\s+(?:hangus|habis|kedaluwarsa)|\bsegera\b|sekarang juga|hari ini juga|kesempatan terakhir|\bburuan\b|\burgent\b|dibekukan|diblokir|\b\d+\s?x\s?\d+\s?jam\b|\bdalam\s+\d+\s?(?:jam|menit)\b|\bhangus\b/gi},
+ {k:'hadiah',n:'Iming-iming hadiah atau bonus',r:'Hadiah tak terduga adalah umpan yang paling sering dipakai.',re:/hadiah|bonus|gratis|terpilih|pemenang|undian|giveaway|cashback|selamat[^.!?\n]{0,30}(?:menang|mendapat)|beasiswa[^.!?\n]{0,25}(?:juta|ribu)/gi},
+ {k:'file',n:'File atau aplikasi mencurigakan',r:'File atau aplikasi asing dapat berisi malware.',re:/\b[\w-]+\.(?:apk|exe|zip|rar|scr|bat|msi|jar|docm|xlsm|vbs)\b|(?:unduh|download|install|pasang)\s+(?:file|aplikasi|apk)/gi},
+ {k:'sensitif',n:'Meminta data rahasia atau sensitif',r:'Pihak resmi tidak meminta OTP, kata sandi, atau data berlebihan lewat pesan.',re:/\botp\b|kode\s+(?:verifikasi|otp|rahasia|keamanan)|kata\s*sandi|password|\bpin\b|\bcvv\b|nomor\s+(?:kartu|rekening)|\bktp\b|data\s+pribadi|(?:isi|mengisi|kirim|kirimkan)\s+data(?:\s+lengkap)?|data\s+lengkap/gi},
+ {k:'instansi',n:'Menyerupai instansi atau pihak resmi',r:'Pelaku sering menyamar sebagai instansi untuk membangun kepercayaan.',re:/\badmin\b|customer\s+service|call\s+center|layanan\s+pelanggan|tim\s+(?:resmi|support|keamanan)|\bpetugas\b|\bbank\b|\bojk\b|kominfo|polri|kepolisian|kementerian|bpjs|\bpln\b|telkomsel|atas\s+nama|mengatasnamakan/gi}];
+const NAMAI={tautan:'Tautan mencurigakan',pengirim:'Pengirim tidak dikenal'};
+const URLRE=/\b(?:https?:\/\/)?(?:[a-z0-9-]+\.)+(?:ac\.id|go\.id|co\.id|or\.id|com|net|org|id|ly|me|xyz|top|info|biz|link|site|online|example|app|click|cc|tk|ga|cf|ml|io|co)\b(?:\/[^\s]*)?|\b\d{1,3}(?:\.\d{1,3}){3}\b[^\s]*/gi;
+const PHR=/klik\s+(?:tautan|link|di\s*sini)|(?:tautan|link)\s+berikut|(?:melalui|lewat|buka)\s+(?:tautan|link)/gi;
+function cekUrl(u){const l=u.toLowerCase(),r=[],h=l.replace(/^https?:\/\//,'').split(/[\/?#]/)[0];
+ if(/^http:\/\//.test(l))r.push('Tautan memakai http tanpa enkripsi.');
+ if(/(^|\.)(bit\.ly|tinyurl\.com|s\.id|cutt\.ly|t\.co|is\.gd|shorturl\.at|rebrand\.ly)$/.test(h))r.push('Shortlink menyembunyikan tujuan asli.');
+ if(l.includes('@'))r.push('Simbol @ dapat menyamarkan tujuan tautan.');
+ if(/^\d{1,3}(\.\d{1,3}){3}$/.test(h))r.push('Tautan berupa alamat IP, bukan nama domain.');
+ if(/login|bonus|hadiah|klaim|claim|verifikasi|promo|gratis/.test(l))r.push('Alamat memuat kata pancingan.');
+ if(!r.length&&!/\.(ac|go)\.id$/.test(h))r.push('Domain belum bisa dipastikan resmi, verifikasi dulu.');
+ return r;}
+function analisis(t,asal){
+ const hits=[],alasan={};
+ const add=(k,why)=>{(alasan[k]=alasan[k]||[]);if(!alasan[k].includes(why))alasan[k].push(why);};
+ DET.forEach(d=>{for(const m of t.matchAll(d.re)){hits.push({s:m.index,e:m.index+m[0].length,k:d.k,x:m[0]});add(d.k,d.r);}});
+ for(const m of t.matchAll(URLRE)){const r=cekUrl(m[0]);if(r.length){hits.push({s:m.index,e:m.index+m[0].length,k:'tautan',x:m[0]});r.forEach(x=>add('tautan',x));}}
+ for(const m of t.matchAll(PHR)){hits.push({s:m.index,e:m.index+m[0].length,k:'tautan',x:m[0]});add('tautan','Pesan mengarahkan kamu membuka tautan.');}
+ if(+asal)add('pengirim','Nomor atau akun pengirim tidak dikenal.');
+ hits.sort((a,b)=>a.s-b.s||b.e-a.e);
+ let pos=0,hl='';
+ hits.forEach(h=>{if(h.s<pos)return;hl+=esc(t.slice(pos,h.s))+`<mark class="m m-${h.k}">${esc(t.slice(h.s,h.e))}</mark>`;pos=h.e;});
+ hl+=esc(t.slice(pos));
+ return{alasan,hl,raw:Object.keys(alasan).length};}
+const esc=x=>x.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SMP=[['Halo Kak, selamat nomor Anda terpilih mendapat bonus pulsa/kuota gratis! Klaim sebelum hangus 1x24 jam di bit.ly/klaim-bonus',1],['PERINGATAN: akun Anda akan dibekukan hari ini. Segera verifikasi dan masukkan kata sandi di login-akun.example/verify. Salam, Admin Layanan',1],['Beasiswa Rp50 juta dibuka! Daftar di http://pendaftaran-beasiswa.example/form lalu isi data lengkap dan kirim kode OTP untuk verifikasi.',1],['Jadwal kuis Alpro dimajukan Kamis pukul 19.00. Detail ada di https://lms.polibatam.ac.id seperti biasa.',0]];
+let LAST=null;
+function nilaiPesan(){
+ const t=$('#msg').value.trim(),box=$('#r-pesan');
+ if(!t){LAST=null;box.innerHTML='<div class="res">Ketik atau tempel pesan simulasi untuk mulai dinilai.</div>';return;}
+ const a=analisis($('#msg').value,$('#asal').value),skor=Math.min(a.raw,3),[kat,w,saran]=KAT(skor);LAST={skor,kat};
+ const nm=k=>(DET.find(d=>d.k===k)||{}).n||NAMAI[k];
+ box.innerHTML=`<span class="badge" style="background:${w}">${kat}</span> <b>Skor ${skor} dari 3</b>${meter(skor,w)}
+ <p><b>Teks yang ditandai:</b></p><div class="hl">${a.hl}</div>
+ <p><b>Indikator terdeteksi (${a.raw}):</b></p>${a.raw?'<ul>'+Object.keys(a.alasan).map(k=>`<li><b>${nm(k)}</b><br>${a.alasan[k].join(' ')}</li>`).join('')+'</ul>':'<p>Tidak ada indikator yang cocok dengan aturan.</p>'}
+ ${a.raw>3?`<p>Terdeteksi ${a.raw} indikator, tetapi skor dibatasi maksimum 3.</p>`:''}<p><b>Saran:</b> ${saran}</p>${NOTE}`;}
+
+const SIM={
+ url:{t:'2. Periksa URL',b:'Uji URL',
+  d:'Periksa ciri-ciri sebuah tautan dummy. Alat ini tidak pernah membuka tautan.',
+  f:[
+  ['Protokol',[['https://',0],['http:// (tanpa enkripsi)',1,'Koneksi tidak terenkripsi, sedangkan situs resmi umumnya memakai https.']]],
+  ['Bentuk alamat',[['Nama domain jelas, misalnya polibatam.ac.id',0],['Shortlink, misalnya bit.ly',1,'Shortlink menyembunyikan tujuan asli sebelum dibuka.'],['Berupa angka IP, misalnya 192.0.2.10',1,'Situs resmi jarang memakai alamat IP secara langsung.']]],
+  ['Ejaan domain',[['Sama persis dengan domain resmi',0],['Mirip tetapi berbeda, misalnya polibatarn.ac.id',1,'Domain yang meniru ejaan resmi adalah teknik penyamaran yang umum.']]],
+  ['Simbol dan kata pancingan',[['Tidak ada',0],['Ada @ atau kata login, bonus, hadiah, klaim',1,'Simbol @ dapat menyamarkan tujuan, dan kata pancingan sering dipakai penipu.']]],
+  ['Panjang alamat',[['Pendek dan wajar',0],['Lebih dari 40 karakter',1,'Alamat panjang sering dipakai untuk menyembunyikan domain sebenarnya.']]]],
+  g:'<div class="card tbl"><h3>Contoh URL dummy</h3><table><tr><th>URL</th><th>Temuan</th><th>Skor</th></tr><tr><td>https://polibatam.ac.id/jadwal</td><td>Tidak ada</td><td>0</td></tr><tr><td>http://bonus-pulsa.example/login@klaim</td><td>http, simbol @ dan kata pancingan</td><td>2</td></tr><tr><td>http://bit.ly/klaim-bonus</td><td>http, shortlink, kata pancingan</td><td>3</td></tr></table></div>',
+  rule:'Setiap ciri berisiko bernilai 1 poin dan skor dibatasi maksimum 3. URL tanpa temuan tetap bisa berbahaya, jadi aturan ini punya keterbatasan.',
+  disc:'Kenapa shortlink tetap berisiko walaupun tujuannya terlihat wajar saat dibuka?'},
+ kirim:{t:'3. Pengirim & Verifikasi',b:'Uji Pengirim',
+  d:'Nilai kepercayaan pengirim dan apakah isi pesan bisa diverifikasi lewat kanal resmi.',
+  f:[
+  ['Asal pesan',[['Kontak tersimpan',0],['Nomor atau akun baru tidak dikenal',1,'Pengirim asing tidak bisa dipastikan identitasnya.']]],
+  ['Klaim identitas',[['Tidak mengaku pihak tertentu',0],['Mengaku dosen, pengurus, atau instansi',1,'Klaim otoritas sering dipakai agar korban menurut.']]],
+  ['Kanal pesan',[['Grup atau kanal resmi terverifikasi',0],['Pesan pribadi atau email tidak resmi',1,'Pengumuman resmi biasanya lewat kanal terverifikasi.']]],
+  ['Konfirmasi lewat kanal resmi',[['Bisa dikonfirmasi',0],['Tidak bisa atau menolak dikonfirmasi',1,'Pesan yang sah umumnya bisa diverifikasi lewat kanal resmi.']]],
+  ['Sumber pesan berantai',[['Jelas dan bisa ditelusuri',0],['Tidak jelas, hanya “teruskan ke semua”',1,'Pesan berantai tanpa sumber mudah dipakai menyebarkan hoaks atau penipuan.']]]],
+  g:'<div class="card tbl"><h3>Cara verifikasi yang aman</h3><table><tr><th>Situasi</th><th>Langkah aman</th></tr><tr><td>Mengaku dosen atau pengurus</td><td>Tanyakan langsung lewat kontak yang sudah kamu simpan.</td></tr><tr><td>Info beasiswa atau hadiah</td><td>Cari pengumuman di situs atau akun resmi yang kamu buka sendiri.</td></tr><tr><td>Pesan berantai</td><td>Telusuri sumbernya sebelum meneruskan ke grup.</td></tr></table></div>',
+  rule:'Setiap kondisi berisiko bernilai 1 poin dan skor dibatasi maksimum 3. Verifikasi dilakukan lewat kanal yang kamu cari sendiri, bukan lewat tautan di pesan.',
+  disc:'Sebagai anggota grup kelas, apa risikonya jika kamu meneruskan pesan yang belum diverifikasi?'}
+};
+const ORDER=['pesan','url','kirim','putus','ring'];
+const NAMA={pesan:'💬 1. Penguji Pesan',url:'🔗 2. Periksa URL',kirim:'👤 3. Pengirim & Verifikasi',putus:'⚖️ 4. Keputusan',ring:'📋 Ringkasan & Kuis'};
+const MX={0:{klik:['BERISIKO','Skor rendah bukan bukti aman. Periksa pengirim dan konteks dulu sebelum mengeklik.'],abaikan:['KURANG TEPAT','Aman, tetapi pesan yang sah bisa terlewat. Cek konteks bila ternyata penting.'],verif:['TEPAT','Memeriksa pengirim dan konteks lewat kanal resmi adalah kebiasaan yang baik.'],blokir:['KURANG TEPAT','Belum ada indikator yang dipilih, jadi pemblokiran belum diperlukan.']},
+ 1:{klik:['BERISIKO','Masih ada indikator yang belum jelas. Verifikasi dulu sebelum mengeklik.'],abaikan:['KURANG TEPAT','Boleh jika pesan tidak penting, tetapi memverifikasi lebih baik.'],verif:['TEPAT','Satu indikator perlu dicek lebih lanjut, dan verifikasi adalah langkah yang sesuai.'],blokir:['KURANG TEPAT','Blokir hanya jika pengirim tetap mencurigakan setelah diperiksa.']},
+ 2:{klik:['BERISIKO','Beberapa indikator ditemukan. Mengeklik tautan dapat membuka halaman palsu.'],abaikan:['TEPAT','Mengabaikan pesan berindikator banyak menghindarkanmu dari risiko.'],verif:['TEPAT','Lakukan lewat kanal resmi yang kamu cari sendiri, bukan lewat tautan di pesan.'],blokir:['TEPAT','Memblokir mencegah pesan serupa dan melindungi kamu.']}};
+const SC={'TEPAT':'var(--ok)','KURANG TEPAT':'var(--mid)','BERISIKO':'var(--bad)'};
+const QZ=[['Kamu menempel sebuah pesan dan sistem otomatis menandai bahasa mendesak, file asing, dan permintaan OTP. Simulasi mana yang dipakai?',0],['Kamu memeriksa protokol, shortlink, dan ejaan domain. Simulasi mana yang dipakai?',1],['Pesan dari nomor baru mengaku dosen dan perlu dikonfirmasi lewat kanal resmi. Simulasi mana yang dipakai?',2],['Setelah melihat skor, kamu memilih mengeklik, mengabaikan, memverifikasi, atau memblokir. Simulasi mana yang dipakai?',3]];
+const QO=['Penguji Pesan','Periksa URL','Pengirim & Verifikasi','Keputusan'];
+
+let rows=['kode,simulasi,skor,kategori'],n=0;
+function catat(sim,skor,kat){n++;rows.push(`P${String(n).padStart(2,'0')},${sim},${skor},${kat.replace(/ /g,'_')}`);$('#log').textContent=rows.join('\n');}
+function meter(s,w){return '<div class="meter">'+[1,2,3].map(i=>`<b style="${i<=s?'background:'+w:''}"></b>`).join('')+'</div>';}
+
+$('#tabs').innerHTML=ORDER.map((k,i)=>`<button class="tab" role="tab" data-p="${k}" aria-selected="${i===0}">${NAMA[k]}</button>`).join('');
+const sel=(id,l,o,ph)=>`<div>${l?`<label for="${id}">${l}</label>`:''}<select id="${id}">${ph?'<option value="">Pilih jawaban</option>':''}${o.map((x,j)=>`<option value="${j}">${x}</option>`).join('')}</select></div>`;
+let H=PESANPANE;
+Object.keys(SIM).forEach((id,i)=>{const s=SIM[id];
+ H+=`<section class="pane" id="${id}"><h2>${s.t}</h2><p>${s.d}</p><div class="card"><div class="fg">${s.f.map((f,j)=>sel(id+j,f[0],f[1].map(o=>o[0]))).join('')}</div><button class="btn" data-run="${id}">${s.b}</button> <button class="btn alt" data-rst="${id}">Reset</button><div class="res" id="r-${id}">Atur kondisi, lalu tekan ${s.b}.</div></div>${s.g}<div class="note"><b>Aturan simulasi:</b> ${s.rule}</div><p><b>Diskusi:</b> ${s.disc}</p></section>`;});
+H+=`<section class="pane" id="putus"><h2>4. Keputusan Pengguna</h2><p>Setelah melihat hasil analisis, pengguna menentukan tindakan. Uji apakah tindakanmu sesuai dengan kategori risikonya.</p><div class="card"><div class="fg">${sel('pk','Kategori hasil analisis',['Tidak terdeteksi (skor 0)','Perlu diperiksa (skor 1)','Waspada (skor 2–3)'])}${sel('pa','Tindakan yang kamu pilih',['Langsung mengeklik tautan','Mengabaikan pesan','Verifikasi lewat kanal resmi','Memblokir pengirim'])}</div><button class="btn" data-run="putus">Uji Keputusan</button><div class="res" id="r-putus">Pilih kategori dan tindakan, lalu tekan Uji Keputusan.</div></div><div class="card tbl"><h3>Gambaran tindakan yang disarankan</h3><table><tr><th>Kategori</th><th>Tindakan yang disarankan</th></tr><tr><td>Tidak terdeteksi</td><td>Tetap periksa pengirim dan konteks pesan.</td></tr><tr><td>Perlu diperiksa</td><td>Verifikasi lewat kanal resmi.</td></tr><tr><td>Waspada</td><td>Jangan klik. Verifikasi lewat kanal resmi, abaikan, atau blokir.</td></tr></table></div><div class="note"><b>Aturan simulasi:</b> Tindakan dinilai TEPAT, KURANG TEPAT, atau BERISIKO berdasarkan kategori skor. Mengeklik tautan tanpa verifikasi selalu dinilai berisiko.</div><p><b>Diskusi:</b> Mengapa verifikasi lewat kanal resmi tetap disarankan walaupun skornya 0?</p></section>`;
+H+=`<section class="pane" id="ring"><h2>Ringkasan & Kuis</h2><p>Perhatikan dasar pengambilan keputusan dari setiap simulasi.</p><div class="card tbl"><h3>Ringkasan perbandingan</h3><table><tr><th>Simulasi</th><th>Dasar keputusan</th><th>Pertanyaan kunci</th></tr><tr><td><b>Penguji Pesan</b></td><td>Deteksi otomatis indikator pada teks pesan</td><td>Tanda bahaya apa yang muncul pada pesan?</td></tr><tr><td><b>Periksa URL</b></td><td>Ciri-ciri tautan</td><td>Apakah bentuk tautan menyembunyikan tujuan?</td></tr><tr><td><b>Pengirim & Verifikasi</b></td><td>Kepercayaan dan konfirmasi</td><td>Apakah pengirim bisa diverifikasi lewat kanal resmi?</td></tr><tr><td><b>Keputusan</b></td><td>Kategori skor dan tindakan</td><td>Apakah tindakanku sesuai dengan tingkat risikonya?</td></tr></table><p>Skor selalu 0 sampai 3: 0 tidak terdeteksi, 1 perlu diperiksa, 2–3 waspada.</p></div><div class="card"><h3>Kuis pemahaman</h3>${QZ.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p>${sel('q'+i,'',QO,1)}<div id="f${i}"></div></div>`).join('')}<button class="btn" id="kq">Periksa Jawaban</button><p id="kh">Jawab semua pertanyaan untuk melihat hasil.</p></div><div class="card"><h3>Tugas praktikum mahasiswa</h3><ol><li>Uji minimal dua kondisi pada setiap simulasi.</li><li>Catat kategori yang muncul dan skornya.</li><li>Jelaskan alasan skor yang diberikan sistem.</li><li>Bandingkan kelebihan dan keterbatasan keempat simulasi, termasuk akibat skor yang dibatasi maksimum 3.</li></ol></div></section>`;
+$('#panes').innerHTML=H;
+
+function go(id){document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===id));document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.p===id));}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{go(t.dataset.p);window.scrollTo({top:$('#menu').offsetTop,behavior:'smooth'})});
+
+function ujiSim(id){
+ const s=SIM[id],alasan=[];
+ s.f.forEach((f,j)=>{const o=f[1][+$('#'+id+j).value];if(o[1])alasan.push(o[2]);});
+ const raw=alasan.length,skor=Math.min(raw,3),[kat,w,saran]=KAT(skor);
+ $('#r-'+id).innerHTML=`<span class="badge" style="background:${w}">${kat}</span> <b>Skor ${skor} dari 3</b>${meter(skor,w)}
+ <p><b>Alasan sistem:</b></p><ul>${raw?alasan.map(a=>`<li>${a}</li>`).join(''):'<li>Tidak ada indikator berisiko yang dipilih.</li>'}</ul>
+ ${raw>3?`<p>Terdeteksi ${raw} indikator, tetapi skor dibatasi maksimum 3.</p>`:''}
+ <p><b>Saran:</b> ${saran}</p>${NOTE}`;
+ catat(id,skor,kat);
+}
+function ujiPutus(){
+ const k=+$('#pk').value,a=['klik','abaikan','verif','blokir'][+$('#pa').value],[st,al]=MX[k][a];
+ $('#r-putus').innerHTML=`<span class="badge" style="background:${SC[st]}">${st}</span><p><b>Alasan sistem:</b> ${al}</p>${NOTE}`;
+ catat('putus',k===2?3:k,k===2?'WASPADA':k===1?'PERLU DIPERIKSA':'TIDAK TERDETEKSI');
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.run)b.dataset.run==='putus'?ujiPutus():ujiSim(b.dataset.run);
+ if(b.dataset.rst){const id=b.dataset.rst;SIM[id].f.forEach((f,j)=>$('#'+id+j).value=0);$('#r-'+id).innerHTML='Atur kondisi, lalu tekan '+SIM[id].b+'.';}
+});
+$('#msg').addEventListener('input',nilaiPesan);$('#asal').addEventListener('change',nilaiPesan);
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const x=SMP[+b.dataset.s];$('#msg').value=x[0];$('#asal').value=x[1];nilaiPesan();});
+$('#lg').onclick=()=>{if(LAST)catat('pesan',LAST.skor,LAST.kat);};
+nilaiPesan();
+$('#kq').onclick=()=>{
+ let ok=0,done=true;
+ QZ.forEach((q,i)=>{const v=$('#q'+i).value;if(v===''){done=false;return}
+  const b=+v===q[1];if(b)ok++;$('#f'+i).innerHTML=b?'<span class="ok">Benar</span>':`<span class="no">Kurang tepat.</span> Jawaban: ${QO[q[1]]}`;});
+ $('#kh').textContent=done?`Skor kuis: ${ok} dari ${QZ.length}`:'Jawab semua pertanyaan untuk melihat hasil.';
+};
+$('#dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')+'\n'],{type:'text/csv'}));a.download='hasil.csv';a.click();};
+</script>
+</body>
+</html>
