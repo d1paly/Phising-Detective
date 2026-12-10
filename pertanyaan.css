@@ -1,0 +1,13 @@
+/* fitur-pertanyaan: penguji pesan, simulasi, keputusan, kuis */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+textarea{width:100%;min-height:150px;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;resize:vertical;color:var(--ink);background:#fff}
+.smp{margin:10px 0 14px}
+.cb{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;margin:0 6px 6px 0;font:600 .85rem Figtree,sans-serif;cursor:pointer;color:var(--ink)}
+.cb:hover{border-color:var(--sky);background:var(--sky2)}
+.hl{background:var(--bg);border-radius:10px;padding:12px;white-space:pre-wrap;word-break:break-word}
+mark.m{border:0;border-radius:4px;padding:1px 3px;color:inherit}
+.m-mendesak{background:#ffe0cc}.m-hadiah{background:#efd9fa}.m-tautan{background:#ffd5d3}.m-file{background:#d8e8ff}.m-sensitif{background:#fff0b8}.m-instansi{background:#d5f3e4}
+#r-pesan .res{margin-top:0}
+.q{margin-bottom:18px}.q p{font-weight:700;margin:0 0 6px}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--bad);font-weight:700}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
