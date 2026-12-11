@@ -85,10 +85,10 @@ Hanya kode pseudonim, waktu, simulasi, skor, dan kategori yang disimpan; isi pes
 | Nama | NIM | Akun GitHub | Tugas |
 |---|---|---|---|
 | Tegar Muhammad Rover | 4332611013 | MuhammadRover | Penyimpanan jawaban (`fitur-simpan`) |
-| Muhammad Fadhil Hawwas | 4332611018 | d1paly | Halaman pertanyaan responden (`fitur-pertanyaan`) |
+| Muhammad Fadhil Hawwas | 4332611018 | desiinovii | Halaman pertanyaan responden (`fitur-pertanyaan`) |
 | Ahmad Fakhur Risyad | 4332611006 | ahmadfakhur | Tampilan cover (`fitur-cover`) |
 | Romulus Girelli | 4332611028 | romulusgireli39-rgb | README dan uji web (`fitur-docs`) |
-| Desi Novianti | 4332611003 | desiinovii | Pemilik repo, daftar indikator dan pesan simulasi |
+| Desi Novianti | 4332611003 | d1paly | Pemilik repo, daftar indikator dan pesan simulasi |
 
 ## Teknologi
 
@@ -101,7 +101,7 @@ Hanya kode pseudonim, waktu, simulasi, skor, dan kategori yang disimpan; isi pes
 
 1. Clone repository:
    ```bash
-   git clone https://github.com/desiinovii/phishing-detective.git
+   git clone https://github.com/d1paly/phishing-detective.git
    cd phishing-detective
    ```
 2. Cara tercepat: buka `index.html` langsung di browser (klik dua kali).
