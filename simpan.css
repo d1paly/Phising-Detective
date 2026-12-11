@@ -1,2 +1,15 @@
-/* simpan-web: kartu log */
-#log{white-space:pre;min-height:3em}
+/* fitur-simpan: kartu log, statistik, notifikasi */
+@keyframes flash{0%{background:#1d7a5a}100%{background:var(--navy)}}
+.logbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.logbar .btn{padding:9px 16px;font-size:.92rem}
+.btn.danger{background:transparent;border:2px solid var(--bad);color:var(--bad)}
+.btn.danger[data-sure]{background:var(--bad);color:#fff}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.stats span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:.85rem;font-weight:700}
+.stats b{font-family:'Bricolage Grotesque',sans-serif;margin-left:6px;font-size:1rem}
+.stats span.bump{animation:pop .4s}
+#log{max-height:260px;overflow:auto;white-space:pre}
+#log.flash{animation:flash 1s}
+.status{font-size:.85rem;color:var(--mut);margin:0 0 10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--navy);color:#fff;padding:11px 20px;border-radius:999px;font-weight:700;font-size:.92rem;box-shadow:0 12px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:20;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
