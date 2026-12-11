@@ -1,0 +1,14 @@
+# skenario.txt - skenario dummy Phishing Detective
+# Format tiap baris: kunci|pesan|alasan
+# kunci = phishing atau aman
+# Baris yang diawali tanda # dan baris kosong diabaikan oleh program
+# Semua tautan dan nomor di bawah ini fiktif (hanya untuk simulasi)
+
+phishing|Selamat! Nomor Anda terpilih mendapat bonus pulsa Rp500.000. Klaim sebelum hangus 1x24 jam di bit.ly/klaim-bonus|Iming-iming hadiah, bahasa mendesak, dan shortlink yang menyembunyikan tujuan asli.
+phishing|PERINGATAN: akun bank Anda akan dibekukan hari ini. Segera verifikasi dan masukkan kata sandi di http://login-bank.example/verify|Mengaku dari bank, bahasa mendesak, tautan http tanpa enkripsi, dan meminta kata sandi.
+phishing|Halo, kami dari Admin Layanan. Kirimkan kode OTP yang baru masuk ke SMS Anda untuk membatalkan transaksi yang salah.|Menyamar sebagai admin dan meminta kode OTP. Pihak resmi tidak pernah meminta OTP lewat pesan.
+phishing|Beasiswa Rp50 juta dibuka! Unduh formulirnya di pendaftaran-beasiswa.example/form.apk lalu isi data lengkap.|Iming-iming hadiah, file .apk asing, dan meminta data lengkap lewat tautan tidak resmi.
+phishing|Paket Anda tertahan di gudang. Klik tautan berikut dan bayar biaya admin Rp3.000 dalam 24 jam: s.id/cek-paket|Bahasa mendesak, shortlink, dan meminta pembayaran lewat tautan tidak dikenal.
+aman|Jadwal kuis Alpro dimajukan Kamis pukul 19.00. Detail ada di https://lms.polibatam.ac.id seperti biasa.|Dari konteks yang dikenal, memakai https dan domain resmi .ac.id, tanpa tekanan atau permintaan data.
+aman|Pengingat: kerja kelompok Mini PBL dikumpulkan Sabtu pukul 23.59 lewat Moodle. Jangan lupa unggah logbook ya.|Pesan biasa dari teman atau dosen tanpa tautan mencurigakan atau permintaan data.
+aman|Kode OTP Anda adalah 482913. Jangan bagikan kode ini kepada siapa pun termasuk pihak bank. Berlaku 5 menit.|OTP yang kamu minta sendiri dan tidak meminta kamu membalas atau mengeklik apa pun. Pesan ini memperingatkan agar tidak dibagikan.
