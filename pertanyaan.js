@@ -1,5 +1,5 @@
-// fitur-pertanyaan: penguji pesan otomatis, simulasi URL dan pengirim,
-// keputusan pengguna, dan kuis. Hasil uji dicatat lewat catat() dari simpan-web.
+// fitur-pertanyaan: penguji pesan otomatis, Periksa URL, Pengirim & Verifikasi,
+// Keputusan, dan Kuis. Setiap hasil uji dicatat lewat catat() milik fitur-simpan.
 
 const PANE_PESAN=`<section class="pane on" id="pesan"><h2>1. Penguji Pesan Otomatis</h2><p>Ketik atau tempel pesan simulasi. Sistem langsung mendeteksi indikator, menandai teksnya, dan menghitung skor tanpa perlu menekan tombol.</p>
 <div class="note"><b>Penting:</b> Pakai pesan dummy. Jangan menempel pesan asli yang berisi OTP, kata sandi, atau data pribadi. Teks hanya diproses di browser kamu dan tidak dikirim ke mana pun.</div>
@@ -86,8 +86,8 @@ const QO=['Penguji Pesan','Periksa URL','Pengirim & Verifikasi','Keputusan'];
 function htmlFitur(){
  let H=PANE_PESAN;
 Object.keys(SIM).forEach((id,i)=>{const s=SIM[id];
-  H+=`<section class="pane" id="${id}"><h2>${s.t}</h2><p>${s.d}</p><div class="card"><div class="fg">${s.f.map((f,j)=>sel(id+j,f[0],f[1].map(o=>o[0]))).join('')}</div><button class="btn" data-run="${id}">${s.b}</button> <button class="btn alt" data-rst="${id}">Reset</button><div class="res" id="r-${id}">Atur kondisi, lalu tekan ${s.b}.</div></div>${s.g}<div class="note"><b>Aturan simulasi:</b> ${s.rule}</div><p><b>Diskusi:</b> ${s.disc}</p></section>`;});
- H+=`<section class="pane" id="putus"><h2>4. Keputusan Pengguna</h2><p>Setelah melihat hasil analisis, pengguna menentukan tindakan. Uji apakah tindakanmu sesuai dengan kategori risikonya.</p><div class="card"><div class="fg">${sel('pk','Kategori hasil analisis',['Tidak terdeteksi (skor 0)','Perlu diperiksa (skor 1)','Waspada (skor 2–3)'])}${sel('pa','Tindakan yang kamu pilih',['Langsung mengeklik tautan','Mengabaikan pesan','Verifikasi lewat kanal resmi','Memblokir pengirim'])}</div><button class="btn" data-run="putus">Uji Keputusan</button><div class="res" id="r-putus">Pilih kategori dan tindakan, lalu tekan Uji Keputusan.</div></div><div class="card tbl"><h3>Gambaran tindakan yang disarankan</h3><table><tr><th>Kategori</th><th>Tindakan yang disarankan</th></tr><tr><td>Tidak terdeteksi</td><td>Tetap periksa pengirim dan konteks pesan.</td></tr><tr><td>Perlu diperiksa</td><td>Verifikasi lewat kanal resmi.</td></tr><tr><td>Waspada</td><td>Jangan klik. Verifikasi lewat kanal resmi, abaikan, atau blokir.</td></tr></table></div><div class="note"><b>Aturan simulasi:</b> Tindakan dinilai TEPAT, KURANG TEPAT, atau BERISIKO berdasarkan kategori skor. Mengeklik tautan tanpa verifikasi selalu dinilai berisiko.</div><p><b>Diskusi:</b> Mengapa verifikasi lewat kanal resmi tetap disarankan walaupun skornya 0?</p></section>`;
+ H+=`<section class="pane" id="${id}"><h2>${s.t}</h2><p>${s.d}</p><div class="card"><div class="fg">${s.f.map((f,j)=>sel(id+j,f[0],f[1].map(o=>o[0]))).join('')}</div><button class="btn" data-run="${id}">${s.b}</button> <button class="btn alt" data-rst="${id}">Reset</button><div class="res" id="r-${id}">Atur kondisi, lalu tekan ${s.b}.</div></div>${s.g}<div class="note"><b>Aturan simulasi:</b> ${s.rule}</div><p><b>Diskusi:</b> ${s.disc}</p></section>`;});
+H+=`<section class="pane" id="putus"><h2>4. Keputusan Pengguna</h2><p>Setelah melihat hasil analisis, pengguna menentukan tindakan. Uji apakah tindakanmu sesuai dengan kategori risikonya.</p><div class="card"><div class="fg">${sel('pk','Kategori hasil analisis',['Tidak terdeteksi (skor 0)','Perlu diperiksa (skor 1)','Waspada (skor 2–3)'])}${sel('pa','Tindakan yang kamu pilih',['Langsung mengeklik tautan','Mengabaikan pesan','Verifikasi lewat kanal resmi','Memblokir pengirim'])}</div><button class="btn" data-run="putus">Uji Keputusan</button><div class="res" id="r-putus">Pilih kategori dan tindakan, lalu tekan Uji Keputusan.</div></div><div class="card tbl"><h3>Gambaran tindakan yang disarankan</h3><table><tr><th>Kategori</th><th>Tindakan yang disarankan</th></tr><tr><td>Tidak terdeteksi</td><td>Tetap periksa pengirim dan konteks pesan.</td></tr><tr><td>Perlu diperiksa</td><td>Verifikasi lewat kanal resmi.</td></tr><tr><td>Waspada</td><td>Jangan klik. Verifikasi lewat kanal resmi, abaikan, atau blokir.</td></tr></table></div><div class="note"><b>Aturan simulasi:</b> Tindakan dinilai TEPAT, KURANG TEPAT, atau BERISIKO berdasarkan kategori skor. Mengeklik tautan tanpa verifikasi selalu dinilai berisiko.</div><p><b>Diskusi:</b> Mengapa verifikasi lewat kanal resmi tetap disarankan walaupun skornya 0?</p></section>`;
  return H;
 }
 
@@ -112,20 +112,22 @@ function ujiPutus(){
 
 // Dipanggil oleh js/app.js setelah semua panel terpasang
 function initFitur(){
- $('#kuis').innerHTML=KUIS_HTML;
+$('#kuis').innerHTML=KUIS_HTML;
 document.addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.run)b.dataset.run==='putus'?ujiPutus():ujiSim(b.dataset.run);
-  if(b.dataset.rst){const id=b.dataset.rst;SIM[id].f.forEach((f,j)=>$('#'+id+j).value=0);$('#r-'+id).innerHTML='Atur kondisi, lalu tekan '+SIM[id].b+'.';}
- });
- $('#msg').addEventListener('input',nilaiPesan);$('#asal').addEventListener('change',nilaiPesan);
- document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const x=SMP[+b.dataset.s];$('#msg').value=x[0];$('#asal').value=x[1];nilaiPesan();});
- $('#lg').onclick=()=>{if(LAST)catat('pesan',LAST.skor,LAST.kat);};
- $('#kq').onclick=()=>{
-  let ok=0,done=true;
-  QZ.forEach((q,i)=>{const v=$('#q'+i).value;if(v===''){done=false;return}
-   const b=+v===q[1];if(b)ok++;$('#f'+i).innerHTML=b?'<span class="ok">Benar</span>':`<span class="no">Kurang tepat.</span> Jawaban: ${QO[q[1]]}`;});
-  $('#kh').textContent=done?`Skor kuis: ${ok} dari ${QZ.length}`:'Jawab semua pertanyaan untuk melihat hasil.';
- };
- nilaiPesan();
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.run)b.dataset.run==='putus'?ujiPutus():ujiSim(b.dataset.run);
+ if(b.dataset.rst){const id=b.dataset.rst;SIM[id].f.forEach((f,j)=>$('#'+id+j).value=0);$('#r-'+id).innerHTML='Atur kondisi, lalu tekan '+SIM[id].b+'.';}
+});
+$('#msg').addEventListener('input',nilaiPesan);$('#asal').addEventListener('change',nilaiPesan);
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const x=SMP[+b.dataset.s];$('#msg').value=x[0];$('#asal').value=x[1];nilaiPesan();});
+$('#lg').onclick=()=>{if(LAST)catat('pesan',LAST.skor,LAST.kat);};
+nilaiPesan();
+let lastQ='';
+$('#kq').onclick=()=>{
+ let ok=0,done=true;
+ QZ.forEach((q,i)=>{const v=$('#q'+i).value;if(v===''){done=false;return}
+  const b=+v===q[1];if(b)ok++;$('#f'+i).innerHTML=b?'<span class="ok">Benar</span>':`<span class="no">Kurang tepat.</span> Jawaban: ${QO[q[1]]}`;});
+ $('#kh').textContent=done?`Skor kuis: ${ok} dari ${QZ.length}`:'Jawab semua pertanyaan untuk melihat hasil.';
+ if(done){const sig=QZ.map((q,i)=>$('#q'+i).value).join('');if(sig!==lastQ){lastQ=sig;catat('kuis',ok,`KUIS ${ok} DARI ${QZ.length}`);}else toast('Hasil kuis yang sama sudah tercatat di log');}
+};
 }
