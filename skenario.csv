@@ -1,0 +1,4 @@
+id,area,pertanyaan,alasan,saran
+U1,Tautan / URL,"Apakah tautan tidak memakai HTTPS, berupa alamat IP, memakai pemendek link, atau domainnya mirip situs resmi?","Tautan mencurigakan, kemungkinan mengarah ke situs palsu.","Jangan klik tautan. Ketik alamat resmi sendiri di browser."
+S1,Pengirim,"Apakah alamat pengirim tidak sesuai dengan domain resmi instansi yang diklaim?","Pengirim tidak resmi, kemungkinan menyamar (spoofing).","Konfirmasi lewat kontak resmi yang kamu cari sendiri."
+I1,Isi Pesan,"Apakah pesan membuat panik/terburu-buru atau meminta data sensitif (password, OTP, PIN)?","Pesan memakai tekanan psikologis (social engineering).","Jangan berikan OTP, PIN, atau password. Laporkan dan hapus pesan."
