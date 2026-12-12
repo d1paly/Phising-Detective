@@ -86,8 +86,8 @@ Hanya kode pseudonim, waktu, simulasi, skor, dan kategori yang disimpan; isi pes
 |---|---|---|---|
 | Tegar Muhammad Rover | 4332611013 | MuhammadRover | Penyimpanan jawaban (`fitur-simpan`) |
 | Desi Novianti | 4332611003 | desiinovii | Halaman pertanyaan responden (`fitur-pertanyaan`) |
-| Ahmad Fakhur Risyad | 4332611006 | ahmadfakhur | Tampilan cover (`fitur-cover`) |
-| Romulus Girelli | 4332611028 | romulusgireli39-rgb | README dan uji web (`fitur-docs`) |
+| Ahmad Fakhur Risyad | 4332611006 | romulusgireli39-rgb | Tampilan cover (`fitur-cover`) |
+| Romulus Girelli | 4332611028 | ahmadfakhur | README dan uji web (`fitur-docs`) |
 | Muhammad Fadhil Hawwas | 4332611003 | d1paly | Pemilik repo, daftar indikator dan pesan simulasi |
 
 ## Teknologi
