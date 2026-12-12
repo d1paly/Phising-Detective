@@ -1,3 +1,9 @@
-/* docs-web: pengantar, ringkasan, dan footer */
+/* docs-web: pengantar, ringkasan, footer, tombol ke atas */
 .intro{margin-bottom:28px}
-footer{text-align:center;background:var(--navy);color:#9fb0d0;font-size:.85rem;padding:26px 16px;margin-top:24px}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:10px 16px 40px}
+footer{background:var(--navy);color:#9fb0d0;padding:26px 16px;margin-top:24px}
+.totop{position:fixed;right:18px;bottom:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border:0;border-radius:50%;background:var(--org);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.28);opacity:0;transform:translateY(20px) scale(.8);pointer-events:none;transition:opacity .3s,transform .3s,filter .2s;z-index:15}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{filter:brightness(1.1);transform:translateY(-3px)}
+.totop svg{width:22px;height:22px}
+footer .dsn{display:block;margin-top:6px;color:#c4d2ec}
